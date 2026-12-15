@@ -1,0 +1,92 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Bilet {
+private:
+    int cod;
+    string film;
+    double pret;
+    static int nrBilete;
+
+public:
+    Bilet() {
+        cod = 0;
+        film = "Necunoscut";
+        pret = 0;
+        nrBilete++;
+    }
+
+    Bilet(int cod, string film, double pret) {
+        this->cod = cod;
+        this->film = film;
+        this->pret = pret;
+        nrBilete++;
+    }
+
+    Bilet(const Bilet& b) {
+        cod = b.cod;
+        film = b.film;
+        pret = b.pret;
+        nrBilete++;
+    }
+
+    ~Bilet() {
+        cout << "Bilet distrus!" << endl;
+    }
+
+    int getCod() {
+        return cod;
+    }
+
+    string getFilm() {
+        return film;
+    }
+
+    double getPret() {
+        return pret;
+    }
+
+    void setCod(int cod) {
+        if (cod > 0)
+            this->cod = cod;
+    }
+
+    void setFilm(string film) {
+        if (film != "")
+            this->film = film;
+    }
+
+    void setPret(double pret) {
+        if (pret >= 0)
+            this->pret = pret;
+    }
+
+    void afiseaza() {
+        cout << "Cod: " << cod << endl;
+        cout << "Film: " << film << endl;
+        cout << "Pret: " << pret << " lei" << endl;
+    }
+
+
+    void afiseaza(int detalii) {
+        afiseaza();
+        if (detalii == 1)
+            cout << "Bilet cinematograf" << endl;
+    }
+
+    static int getNrBilete() {
+        return nrBilete;
+    }
+};
+
+int Bilet::nrBilete = 0;
+
+int main() {
+
+    Bilet b1(1, "Avatar", 25);
+    b1.afiseaza();
+    cout << "Numar bilete create: " << Bilet::getNrBilete() << endl;
+    return 0;
+}
+}
