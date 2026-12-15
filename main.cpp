@@ -89,6 +89,17 @@ public:
         Bilet::afiseaza();
     }
 };
+
+class BiletVIP : public Bilet {
+public:
+    BiletVIP(int cod, string film, double pret) : Bilet(cod, film, pret) {}
+
+    void afiseaza() {
+        cout << "BILET VIP" << endl;
+        Bilet::afiseaza();
+    }
+};
+
 int Bilet::nrBilete = 0;
 
 int main() {
