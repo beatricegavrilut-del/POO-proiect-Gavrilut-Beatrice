@@ -197,10 +197,84 @@ void statistici() {
 int Bilet::nrBilete = 0;
 
 int main() {
+    Cinema c;
+    c.citesteDinFisier();
 
-    Bilet b1(1, "Avatar", 25);
-    b1.afiseaza();
-    cout << "Numar bilete create: " << Bilet::getNrBilete() << endl;
+    int optiune;
+
+    do {
+        cout << "\n===== MENIU CINEMATOGRAF =====" << endl;
+        cout << "1. Afisare bilete" << endl;
+        cout << "2. Adaugare bilet" << endl;
+        cout << "3. Cautare bilet" << endl;
+        cout << "4. Modificare bilet" << endl;
+        cout << "5. Stergere bilet" << endl;
+        cout << "6. Statistici" << endl;
+        cout << "0. Iesire" << endl;
+
+        cout << "Alege optiunea: ";
+        cin >> optiune;
+
+        switch (optiune) {
+            case 1:
+                c.afiseazaBilete();
+                break;
+
+            case 2: {
+                int cod;
+                string film;
+                double pret;
+
+                cout << "Cod: ";
+                cin >> cod;
+                cout << "Film: ";
+                cin >> film;
+                cout << "Pret: ";
+                cin >> pret;
+
+                Bilet b(cod, film, pret);
+                c.adaugaBilet(b);
+                break;
+            }
+
+            case 3: {
+                int cod;
+                cout << "Codul biletului cautat: ";
+                cin >> cod;
+                c.cautaBilet(cod);
+                break;
+            }
+
+            case 4: {
+                int cod;
+                cout << "Codul biletului de modificat: ";
+                cin >> cod;
+                c.modificaBilet(cod);
+                break;
+            }
+
+            case 5: {
+                int cod;
+                cout << "Codul biletului de sters: ";
+                cin >> cod;
+                c.stergeBilet(cod);
+                break;
+            }
+
+            case 6:
+                c.statistici();
+                break;
+
+            case 0:
+                cout << "La revedere!" << endl;
+                break;
+
+            default:
+                cout << "Optiune invalida!" << endl;
+        }
+
+    } while (optiune != 0);
+
     return 0;
 }
 
