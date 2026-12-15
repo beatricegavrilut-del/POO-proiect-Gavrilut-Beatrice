@@ -192,6 +192,19 @@ void statistici() {
     cout << "Incasari totale: " << total << " lei" << endl;
 }
 
+void salveazaRaport() {
+    ofstream fout("raport.out");
+
+    for (int i = 0; i < bilete.size(); i++) {
+        fout << "Cod: " << bilete[i].getCod() << endl;
+        fout << "Film: " << bilete[i].getFilm() << endl;
+        fout << "Pret: " << bilete[i].getPret() << " lei" << endl;
+        fout << "-------------------" << endl;
+    }
+
+    fout.close();
+    cout << "Raport salvat!" << endl;
+}
 };
 
 int Bilet::nrBilete = 0;
@@ -266,6 +279,7 @@ int main() {
                 break;
 
             case 0:
+                c.salveazaRaport();
                 cout << "La revedere!" << endl;
                 break;
 
