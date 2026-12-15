@@ -124,9 +124,18 @@ private:
     vector<Bilet> bilete;
 
 public:
-    void adaugaBilet(Bilet b) {
-        bilete.push_back(b);
+
+void adaugaBilet(Bilet b) {
+    for (int i = 0; i < bilete.size(); i++) {
+        if (bilete[i].getCod() == b.getCod()) {
+            cout << "Exista deja un bilet cu acest cod!" << endl;
+            return;
+        }
     }
+
+    bilete.push_back(b);
+    cout << "Bilet adaugat!" << endl;
+}
 
     void afiseazaBilete() {
         for (int i = 0; i < bilete.size(); i++) {
@@ -143,11 +152,12 @@ void citesteDinFisier() {
     }
 
     int cod;
-    string film;
+    string film, tip;
     double pret;
 
-    while (fin >> cod >> film >> pret) {
+    while (fin >> cod >> film >> pret >> tip) {
         Bilet b(cod, film, pret);
+        b.setTip(tip);
         adaugaBilet(b);
     }
 
@@ -216,6 +226,7 @@ void salveazaRaport() {
         fout << "Cod: " << bilete[i].getCod() << endl;
         fout << "Film: " << bilete[i].getFilm() << endl;
         fout << "Pret: " << bilete[i].getPret() << " lei" << endl;
+        fout << "Tip: " << bilete[i].getTip() << endl;
         fout << "-------------------" << endl;
     }
 
@@ -252,18 +263,24 @@ int main() {
 
             case 2: {
                 int cod;
-                string film;
+                string film, tip;
                 double pret;
-
                 cout << "Cod: ";
                 cin >> cod;
                 cout << "Film: ";
                 cin >> film;
                 cout << "Pret: ";
                 cin >> pret;
-
-                Bilet b(cod, film, pret);
-                c.adaugaBilet(b);
+                cout << "Tip (Standard/VIP): ";
+                cin >> tip;
+                if (cod > 0 && pret >= 0 && (tip == "Standard" || tip == "VIP")) {
+                    Bilet b(cod, film, pret);
+                    b.setTip(tip);
+                    c.adaugaBilet(b);
+                } else {
+                    cout << "Date invalide!" << endl;
+                }
+                
                 break;
             }
 
