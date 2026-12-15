@@ -1,5 +1,6 @@
 #include <iostream>
 #include <string>
+#include <vector>
 using namespace std;
 
 class Bilet {
@@ -62,7 +63,7 @@ public:
             this->pret = pret;
     }
 
-    void afiseaza() {
+   void afiseaza() {
         cout << "Cod: " << cod << endl;
         cout << "Film: " << film << endl;
         cout << "Pret: " << pret << " lei" << endl;
@@ -97,6 +98,22 @@ public:
     void afiseaza() {
         cout << "BILET VIP" << endl;
         Bilet::afiseaza();
+    }
+};
+
+class Cinema {
+private:
+    vector<Bilet> bilete;
+
+public:
+    void adaugaBilet(Bilet b) {
+        bilete.push_back(b);
+    }
+
+    void afiseazaBilete() {
+        for (int i = 0; i < bilete.size(); i++) {
+            bilete[i].afiseaza();
+        }
     }
 };
 
