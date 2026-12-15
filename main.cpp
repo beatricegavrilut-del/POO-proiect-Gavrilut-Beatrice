@@ -80,6 +80,15 @@ public:
     }
 };
 
+class BiletStandard : public Bilet {
+public:
+    BiletStandard(int cod, string film, double pret) : Bilet(cod, film, pret) {}
+
+    void afiseaza() {
+        cout << "BILET STANDARD" << endl;
+        Bilet::afiseaza();
+    }
+};
 int Bilet::nrBilete = 0;
 
 int main() {
@@ -89,4 +98,6 @@ int main() {
     cout << "Numar bilete create: " << Bilet::getNrBilete() << endl;
     return 0;
 }
-}
+
+
+
