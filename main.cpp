@@ -182,6 +182,15 @@ void stergeBilet(int codCautat) {
 
     cout << "Biletul nu a fost gasit!" << endl;
 }
+void statistici() {
+    double total = 0;
+    for (int i = 0; i < bilete.size(); i++) {
+        total = total + bilete[i].getPret();
+    }
+
+    cout << "Numar bilete: " << bilete.size() << endl;
+    cout << "Incasari totale: " << total << " lei" << endl;
+}
 
 };
 
