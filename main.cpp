@@ -169,6 +169,20 @@ void modificaBilet(int codCautat) {
     cout << "Biletul nu a fost gasit!" << endl;
 }
 
+void stergeBilet(int codCautat) {
+        for (int i = 0; i < bilete.size(); i++) {
+        int codBilet = bilete[i].getCod();
+
+        if (codBilet == codCautat) {
+            bilete.erase(bilete.begin() + i);
+            cout << "Bilet sters!" << endl;
+            return;
+        }
+    }
+
+    cout << "Biletul nu a fost gasit!" << endl;
+}
+
 };
 
 int Bilet::nrBilete = 0;
