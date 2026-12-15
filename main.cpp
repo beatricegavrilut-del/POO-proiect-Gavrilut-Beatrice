@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <fstream>
 using namespace std;
 
 class Bilet {
@@ -115,6 +116,37 @@ public:
             bilete[i].afiseaza();
         }
     }
+
+void citesteDinFisier() {
+    ifstream fin("date.in");
+
+    if (!fin) {
+        cout << "Fisierul nu a putut fi deschis!" << endl;
+        return;
+    }
+
+    int cod;
+    string film;
+    double pret;
+
+    while (fin >> cod >> film >> pret) {
+        Bilet b(cod, film, pret);
+        adaugaBilet(b);
+    }
+
+    fin.close();
+}
+
+void cautaBilet(int codCautat) {
+    for (int i = 0; i < bilete.size(); i++) {
+        if (bilete[i].getCod() == codCautat) {
+            bilete[i].afiseaza();
+            return;
+        }
+    }
+    cout << "Biletul nu a fost gasit!" << endl;
+}
+
 };
 
 int Bilet::nrBilete = 0;
