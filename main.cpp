@@ -146,6 +146,28 @@ void cautaBilet(int codCautat) {
     }
     cout << "Biletul nu a fost gasit!" << endl;
 }
+void modificaBilet(int codCautat) {
+    for (int i = 0; i < bilete.size(); i++) {
+        if (bilete[i].getCod() == codCautat) {
+            string filmNou;
+            double pretNou;
+
+            cout << "Noul nume al filmului: ";
+            cin >> filmNou;
+
+            cout << "Noul pret: ";
+            cin >> pretNou;
+
+            bilete[i].setFilm(filmNou);
+            bilete[i].setPret(pretNou);
+
+            cout << "Bilet modificat!" << endl;
+            return;
+        }
+    }
+
+    cout << "Biletul nu a fost gasit!" << endl;
+}
 
 };
 
