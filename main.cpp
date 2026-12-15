@@ -9,6 +9,7 @@ private:
     int cod;
     string film;
     double pret;
+    string tip;
     static int nrBilete;
 
 public:
@@ -16,6 +17,7 @@ public:
         cod = 0;
         film = "Necunoscut";
         pret = 0;
+        tip = "Standard";
         nrBilete++;
     }
 
@@ -23,6 +25,7 @@ public:
         this->cod = cod;
         this->film = film;
         this->pret = pret;
+        tip = "Standard";
         nrBilete++;
     }
 
@@ -30,6 +33,7 @@ public:
         cod = b.cod;
         film = b.film;
         pret = b.pret;
+        tip = b.tip;
         nrBilete++;
     }
 
@@ -49,6 +53,9 @@ public:
         return pret;
     }
 
+    string getTip() {
+        return tip;
+    }
     void setCod(int cod) {
         if (cod > 0)
             this->cod = cod;
@@ -68,6 +75,7 @@ public:
         cout << "Cod: " << cod << endl;
         cout << "Film: " << film << endl;
         cout << "Pret: " << pret << " lei" << endl;
+        cout << "Tip: " << tip << endl;
     }
 
 
@@ -77,6 +85,11 @@ public:
             cout << "Bilet cinematograf" << endl;
     }
 
+    void setTip(string tip) {
+        if (tip == "Standard" || tip == "VIP")
+            this->tip = tip;
+    }
+
     static int getNrBilete() {
         return nrBilete;
     }
@@ -84,7 +97,9 @@ public:
 
 class BiletStandard : public Bilet {
 public:
-    BiletStandard(int cod, string film, double pret) : Bilet(cod, film, pret) {}
+    BiletStandard(int cod, string film, double pret) : Bilet(cod, film, pret) {
+        setTip("Standard");
+}
 
     void afiseaza() {
         cout << "BILET STANDARD" << endl;
@@ -94,7 +109,9 @@ public:
 
 class BiletVIP : public Bilet {
 public:
-    BiletVIP(int cod, string film, double pret) : Bilet(cod, film, pret) {}
+    BiletVIP(int cod, string film, double pret) : Bilet(cod, film, pret) {
+        setTip("VIP");
+    }
 
     void afiseaza() {
         cout << "BILET VIP" << endl;
